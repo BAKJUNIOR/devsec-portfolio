@@ -1,36 +1,63 @@
 <section id="about" class="container-page py-20 lg:py-28">
-  <div class="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16" appReveal>
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16" appReveal>
     <div>
-      <p class="eyebrow mb-6">{{ 'about.eyebrow' | t }}</p>
-      <h2 class="heading text-[clamp(2.25rem,1.6rem+2.4vw,3.75rem)]">{{ 'about.title' | t: { years: profile.years } }}</h2>
+      <p class="eyebrow mb-6">À propos</p>
+      <h2 class="heading text-[clamp(2.25rem,1.6rem+2.4vw,3.5rem)]">
+        Je construis des applications solides, et j’apprends à les attaquer
+        <span class="text-accent neon-text">pour mieux les défendre.</span>
+      </h2>
     </div>
-    <div class="lg:pt-14">
-      <p class="mb-6 leading-[1.8] text-subtle">{{ 'about.text' | t }}</p>
-      <ul class="mb-8 space-y-3">
-        @for (item of highlights; track item) {
-          <li class="flex items-center gap-3 font-medium">
-            <span class="grid size-7 place-items-center rounded-full bg-primary text-white"><svg appIcon="check" [size]="15" [strokeWidth]="2.5"></svg></span>
-            {{ item | t }}
-          </li>
-        }
-      </ul>
-      <a class="link-underline" href="#contact">{{ 'about.more' | t }}</a>
+    <div class="space-y-5 leading-[1.8] text-subtle lg:pt-14">
+      <p>
+        Diplômé d’une <strong class="text-ink">Licence MIAGE</strong> et d’un <strong class="text-ink">Master IPI-NT</strong>
+        de l’Université Polytechnique de Bingerville, et formé à l’<strong class="text-ink">Atos Digital Academy</strong>,
+        je développe des applications web complètes avec <strong class="text-ink">Angular</strong> et <strong class="text-ink">Spring Boot</strong>
+        pour la banque, la fintech, la santé et la gestion.
+      </p>
+      <p>
+        Mes projets m’ont amené à sécuriser des accès (authentification, RBAC), des paiements mobiles et des services bancaires.
+        J’ai lancé un plan de formation de 6 à 12 mois en cybersécurité (OWASP, pentest, forensic, Security+ / eJPT, CTF)
+        pour mettre ce double profil développeur et sécurité au service de la lutte contre la cybercriminalité.
+      </p>
     </div>
   </div>
 
-  <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-    <img class="h-72 w-full rounded-[2rem] object-cover" src="img/about-1.jpg" alt="" appReveal revealDelay="0.1s">
-    <img class="h-72 w-full rounded-[2rem] object-cover" src="img/about-2.jpg" alt="" appReveal revealDelay="0.2s">
-    @for (stat of stats; track stat.label; let i = $index) {
-      <div class="flex h-72 flex-col justify-between rounded-[2rem] p-7"
-           [class]="i === 0 ? 'bg-surface' : 'panel-dark bg-[url(/images/bg-1.png)]'"
-           appReveal [revealDelay]="(0.3 + i * 0.1) + 's'">
-        <span class="icon-tile" [class]="i === 1 ? 'bg-accent! text-white! shadow-neon-red' : ''"><svg [appIcon]="stat.icon" [size]="22"></svg></span>
-        <div>
-          <p class="display text-[3.5rem]"><span [appCountUp]="stat.value"></span>+</p>
-          <p class="mt-2" [class]="i === 0 ? 'text-subtle' : 'text-white/70'">{{ stat.label | t }}</p>
-        </div>
+  <div class="mt-14 grid gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+    <div class="card-cyber p-7 md:p-9" appReveal revealDelay="0.1s">
+      <h3 class="mb-6 flex items-center gap-3 text-xl tracking-[-0.03em]">
+        <span class="icon-tile"><svg appIcon="circle-check" [size]="20"></svg></span> Mes atouts
+      </h3>
+      <ul class="grid gap-x-8 gap-y-3.5 sm:grid-cols-2">
+        @for (item of strengths; track item) {
+          <li class="flex items-start gap-3 text-[0.9375rem] leading-snug">
+            <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-ok/15 text-ok"><svg appIcon="check" [size]="13" [strokeWidth]="3"></svg></span>
+            {{ item }}
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="grid gap-5">
+      <div class="panel-dark rounded-[1.5rem] bg-[url(/images/bg-1.png)] p-7" appReveal revealDelay="0.2s">
+        <h3 class="mb-5 flex items-center gap-3 text-xl tracking-[-0.03em] text-white">
+          <span class="icon-tile bg-white/10 text-white"><svg appIcon="graduation-cap" [size]="20"></svg></span> Diplômes
+        </h3>
+        <ul class="space-y-3">
+          @for (d of degrees; track d.title) {
+            <li><p class="font-mono text-xs text-primary-light">{{ d.period }}</p><p class="leading-snug text-white">{{ d.title }}</p></li>
+          }
+        </ul>
       </div>
-    }
+      <div class="card-cyber p-7" appReveal revealDelay="0.3s">
+        <h3 class="mb-5 flex items-center gap-3 text-xl tracking-[-0.03em]">
+          <span class="icon-tile"><svg appIcon="languages" [size]="20"></svg></span> Langues
+        </h3>
+        <ul class="space-y-2.5">
+          @for (l of languages; track l.name) {
+            <li class="flex items-center justify-between gap-4"><span class="font-semibold">{{ l.name }}</span><span class="font-mono text-xs text-subtle">{{ l.level }}</span></li>
+          }
+        </ul>
+      </div>
+    </div>
   </div>
 </section>

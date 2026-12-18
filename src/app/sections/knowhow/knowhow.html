@@ -1,0 +1,27 @@
+<section id="knowhow" class="container-page pb-20 lg:pb-28">
+  <div class="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" appReveal>
+    <div>
+      <p class="eyebrow mb-6">Savoir-faire</p>
+      <h2 class="heading text-[clamp(2.25rem,1.6rem+2.4vw,3.5rem)]">Ce que je sais faire concrètement</h2>
+    </div>
+    <a class="btn btn-ink self-start px-6 pl-7 lg:self-auto" href="#contact">Discutons de votre projet <svg appIcon="arrow-right" [size]="22"></svg></a>
+  </div>
+  <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+    @for (s of items; track s.title; let i = $index) {
+      <article class="group card-cyber flex flex-col p-7" appReveal [revealDelay]="(i * 0.08) + 's'">
+        <div class="mb-8 flex items-start justify-between">
+          <span class="icon-tile size-14 rounded-2xl group-hover:bg-primary group-hover:text-white dark:group-hover:shadow-neon-blue"
+                [class]="s.icon === 'shield-check' ? 'bg-accent/15! text-accent! group-hover:bg-accent! group-hover:text-white!' : ''">
+            <svg [appIcon]="s.icon" [size]="24"></svg>
+          </span>
+          <span class="font-mono text-sm text-subtle">0{{ i + 1 }}</span>
+        </div>
+        <h3 class="mb-3 text-[1.375rem] tracking-[-0.03em]">{{ s.title }}</h3>
+        <p class="mb-6 leading-[1.7] text-subtle">{{ s.text }}</p>
+        <ul class="mt-auto flex flex-wrap gap-1.5 border-t border-line pt-5">
+          @for (t of s.tags; track t) { <li class="tag">{{ t }}</li> }
+        </ul>
+      </article>
+    }
+  </div>
+</section>

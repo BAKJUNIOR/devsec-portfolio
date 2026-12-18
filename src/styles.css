@@ -10,6 +10,7 @@
  */
 @theme {
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-primary: #007bff; /* bleu électrique */
   --color-primary-light: #4da3ff;
@@ -28,6 +29,8 @@
   --color-line: #e6e6e6;
   --color-subtle: #878c91;
   --color-danger: #ff073a;
+  --color-ok: #16a34a; /* vert terminal : statut « terminé » */
+  --color-warn: #f59e0b; /* ambre : statut « en cours » */
 
   --container-page: 90rem;
   --container-panel: 88rem;
@@ -61,6 +64,7 @@
   --color-muted: #15181e;
   --color-line: #23272f;
   --color-subtle: #8d949e;
+  --color-ok: #22c55e;
 }
 
 @layer base {
@@ -72,8 +76,12 @@
     @apply bg-paper font-sans text-ink antialiased;
     line-height: 1.6;
     /* the MAC paper grain */
-    background-image: url('/images/noise.jpg');
-    background-size: 18.75rem;
+    /* cyber grid + the MAC paper grain */
+    background-image:
+      linear-gradient(to right, rgb(0 123 255 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(0 123 255 / 0.06) 1px, transparent 1px),
+      url('/images/noise.jpg');
+    background-size: 3rem 3rem, 3rem 3rem, 18.75rem;
   }
   h1, h2, h3, h4, h5, h6 { @apply font-medium text-ink; }
   :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
@@ -96,10 +104,11 @@
   letter-spacing: -0.045em;
   line-height: 1.12;
 }
+/* Section label in terminal style: ">_ à propos" */
 @utility eyebrow {
-  @apply flex items-center gap-3 text-sm font-semibold text-ink;
-  &::before { content: ''; @apply h-0.5 w-12 rounded-full bg-accent; }
-  :where(.dark) &::before { box-shadow: 0 0 0.6rem var(--color-accent); }
+  @apply flex items-center gap-2.5 font-mono text-sm font-medium tracking-wide text-primary uppercase;
+  &::before { content: '>_'; @apply font-bold text-accent; }
+  :where(.dark) &::before { text-shadow: 0 0 0.6rem var(--color-accent); }
 }
 
 /* ---------- Buttons: pills, 56px tall ---------- */
@@ -158,4 +167,34 @@
 /* Neon text glow, used on a few headline words in dark mode */
 @utility neon-text {
   :where(.dark) & { text-shadow: 0 0 0.35em currentColor, 0 0 1.2em color-mix(in srgb, currentColor 45%, transparent); }
+}
+
+/* ---------- Security look ---------- */
+/* Terminal window: dark panel with a title bar and three dots */
+@utility terminal {
+  @apply overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#05070b] font-mono text-[0.8125rem] leading-[1.75] text-slate-300 shadow-float;
+}
+@utility terminal-bar {
+  @apply flex items-center gap-2 border-b border-white/10 bg-white/[0.03] px-4 py-3 text-xs text-slate-500;
+}
+/* Small monospace tag (stack, tools) */
+@utility tag {
+  @apply inline-flex items-center rounded-md border border-line bg-muted px-2 py-0.5 font-mono text-xs text-ink/80;
+}
+/* Status badges for the security roadmap */
+@utility badge {
+  @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[0.6875rem] font-semibold tracking-wide uppercase;
+}
+/* Card with a thin glowing border on hover (dark mode) */
+@utility card-cyber {
+  @apply card relative border border-line transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:border-primary/60 dark:hover:shadow-neon-blue;
+}
+/* Scan line sweeping across the hero terminal */
+@keyframes scan { from { translate: 0 -100%; } to { translate: 0 600%; } }
+@utility scanline {
+  @apply pointer-events-none absolute inset-x-0 top-0 h-16 bg-linear-to-b from-transparent via-primary/10 to-transparent;
+  animation: scan 5s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scanline { animation: none; display: none; }
 }

@@ -1,50 +1,67 @@
 <section id="skill" class="container-page pb-20 lg:pb-28">
   <div class="mb-12 grid gap-6 lg:grid-cols-2 lg:items-end" appReveal>
     <div>
-      <p class="eyebrow mb-6">{{ 'skills.eyebrow' | t }}</p>
-      <h2 class="heading text-[clamp(2.25rem,1.6rem+2.4vw,3.75rem)]">{{ 'skills.title' | t }}</h2>
+      <p class="eyebrow mb-6">Compétences techniques</p>
+      <h2 class="heading text-[clamp(2.25rem,1.6rem+2.4vw,3.5rem)]">Ma stack, du front à la base de données</h2>
     </div>
-    <p class="max-w-xl leading-[1.8] text-subtle lg:justify-self-end">{{ 'skills.text' | t }}</p>
+    <div class="lg:justify-self-end">
+      <p class="mb-4 max-w-xl leading-[1.8] text-subtle">Niveaux issus de mon CV, sur une échelle de 1 à 3.</p>
+      <ul class="flex flex-wrap gap-4 font-mono text-xs text-subtle">
+        @for (l of legend; track l; let i = $index) {
+          <li class="flex items-center gap-2">
+            <span class="flex gap-0.5">@for (n of segments; track n) { <span class="h-1.5 w-3 rounded-full" [class]="n <= i + 1 ? 'bg-primary' : 'bg-line'"></span> }</span>
+            {{ i + 1 }} · {{ l }}
+          </li>
+        }
+      </ul>
+    </div>
   </div>
 
-  <div class="grid gap-5 lg:grid-cols-2">
-    <div class="card p-7 md:p-10" appReveal revealDelay="0.1s">
-      <h3 class="mb-8 text-2xl tracking-[-0.03em]">{{ 'skills.mine' | t }}</h3>
-      <div class="grid gap-x-10 gap-y-7 md:grid-cols-2" (appInView)="barsVisible.set(true)">
-        @for (s of skills; track s.name) {
-          <div>
-            <div class="mb-3 flex justify-between font-semibold"><span>{{ s.name }}</span><span class="text-subtle">{{ s.value }}%</span></div>
-            <div class="h-1.5 overflow-hidden rounded-full bg-line" role="progressbar" [attr.aria-label]="s.name"
-                 [attr.aria-valuenow]="s.value" aria-valuemin="0" aria-valuemax="100">
-              <div class="h-full rounded-full bg-ink transition-[width] duration-[2s] ease-(--ease-out-quint)"
-                   [style.width.%]="barsVisible() ? s.value : 0"></div>
-            </div>
-          </div>
-        }
-      </div>
-    </div>
-
-    <div class="card p-7 md:p-10" appReveal revealDelay="0.2s">
-      <div class="mb-8 grid grid-cols-2 rounded-full bg-muted p-1.5" role="tablist">
-        @for (t of tabs; track t.id) {
-          <button type="button" role="tab" class="h-12 rounded-full font-semibold tracking-[-0.02em] transition-colors duration-300"
-                  [class]="tab() === t.id ? 'bg-ink text-on-ink' : 'text-ink hover:text-subtle'"
-                  [attr.aria-selected]="tab() === t.id" (click)="tab.set(t.id)">{{ t.label | t }}</button>
-        }
-      </div>
-      @for (key of [tab()]; track key) {
-        <ul class="grid animate-fade-in gap-3 sm:grid-cols-2" role="tabpanel">
-          @for (item of timeline(); track item.title) {
-            <li class="flex items-start gap-3.5 rounded-2xl p-3 transition-colors hover:bg-muted">
-              <span class="icon-tile"><svg [appIcon]="tab() === 'experience' ? 'route' : 'book-open'" [size]="20"></svg></span>
-              <div>
-                <p class="font-semibold tracking-[-0.02em]">{{ item.title | t }}</p>
-                <p class="text-sm text-subtle">{{ item.place }} · {{ item.period }}</p>
-              </div>
+  <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3" (appInView)="visible.set(true)">
+    @for (g of groups; track g.title; let gi = $index) {
+      <div class="card-cyber p-7" appReveal [revealDelay]="(gi * 0.07) + 's'">
+        <h3 class="mb-6 flex items-center gap-3 text-xl tracking-[-0.03em]">
+          <span class="icon-tile"><svg [appIcon]="g.icon" [size]="20"></svg></span>{{ g.title }}
+        </h3>
+        <ul class="space-y-3.5">
+          @for (s of g.skills; track s.name) {
+            <li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1.5">
+              <span class="font-medium">{{ s.name }}</span>
+              <span class="font-mono text-[0.6875rem] text-subtle">{{ label(s.level) }}</span>
+              <span class="col-span-2 grid grid-cols-3 gap-1" role="meter" [attr.aria-label]="s.name" aria-valuemin="0" aria-valuemax="3" [attr.aria-valuenow]="s.level">
+                @for (n of segments; track n) {
+                  <span class="h-1.5 overflow-hidden rounded-full bg-line">
+                    <span class="block h-full rounded-full bg-linear-to-r from-primary to-primary-light transition-[width] duration-1000 ease-(--ease-out-quint) dark:shadow-neon-blue"
+                          [class.to-accent]="s.level >= 3" [style.width.%]="visible() ? fill(s.level, n) : 0" [style.transition-delay]="(n * 150) + 'ms'"></span>
+                  </span>
+                }
+              </span>
             </li>
           }
         </ul>
-      }
+      </div>
+    }
+  </div>
+
+  <div class="mt-5 grid gap-5 lg:grid-cols-2">
+    <div class="card-cyber p-7" appReveal>
+      <h3 class="mb-5 flex items-center gap-3 text-xl tracking-[-0.03em]">
+        <span class="icon-tile"><svg appIcon="network" [size]="20"></svg></span>Autres technologies & outils
+      </h3>
+      <ul class="flex flex-wrap gap-2">
+        @for (t of otherTech; track t) { <li class="tag text-[0.8125rem]">{{ t }}</li> }
+      </ul>
+    </div>
+    <div class="card-cyber p-7" appReveal revealDelay="0.1s">
+      <h3 class="mb-5 flex items-center gap-3 text-xl tracking-[-0.03em]">
+        <span class="icon-tile"><svg appIcon="landmark" [size]="20"></svg></span>Compétences fonctionnelles
+      </h3>
+      <dl class="grid gap-x-6 gap-y-2.5 sm:grid-cols-[auto_minmax(0,1fr)]">
+        @for (f of functional; track f.label) {
+          <dt class="font-mono text-xs text-primary sm:pt-0.5">{{ f.label }}</dt>
+          <dd class="mb-2 text-[0.9375rem] sm:mb-0">{{ f.value }}</dd>
+        }
+      </dl>
     </div>
   </div>
 </section>

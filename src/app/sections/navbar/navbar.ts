@@ -1,42 +1,31 @@
-import { Component, ElementRef, inject, signal } from '@angular/core';
-import { services } from '../../data';
-import { I18n, TranslatePipe } from '../../core/i18n';
+import { Component, inject, signal } from '@angular/core';
 import { ThemeService } from '../../core/theme';
-import { Key } from '../../core/translations';
 import { Icon } from '../../shared/icon';
 import { Logo } from '../../shared/logo';
 import { scrollToSection } from '../../shared/scroll';
 
-export const navLinks: { id: string; label: Key }[] = [
-  { id: 'about', label: 'nav.about' },
-  { id: 'skill', label: 'nav.skill' },
-  { id: 'service', label: 'nav.service' },
-  { id: 'project', label: 'nav.project' },
-  { id: 'team', label: 'nav.team' },
-  { id: 'testimonial', label: 'nav.testimonial' },
-  { id: 'contact', label: 'nav.contact' },
+export const navLinks: { id: string; label: string }[] = [
+  { id: 'about', label: 'À propos' },
+  { id: 'skill', label: 'Compétences' },
+  { id: 'knowhow', label: 'Savoir-faire' },
+  { id: 'experience', label: 'Parcours' },
+  { id: 'project', label: 'Projets' },
+  { id: 'security', label: 'Sécurité' },
+  { id: 'contact', label: 'Contact' },
 ];
 
 @Component({
   selector: 'app-navbar',
   templateUrl: './navbar.html',
-  imports: [Icon, Logo, TranslatePipe],
+  imports: [Icon, Logo],
   host: {
     '(window:scroll)': 'onScroll()',
-    '(document:keydown.escape)': 'menuOpen.set(false); megaOpen.set(false)',
-    '(document:click)': 'onDocumentClick($event)',
+    '(document:keydown.escape)': 'menuOpen.set(false)',
   },
 })
 export class Navbar {
-  readonly i18n = inject(I18n);
   readonly theme = inject(ThemeService);
-
   readonly links = navLinks;
-  readonly services = services;
-  /** Services mega menu (desktop). */
-  readonly megaOpen = signal(false);
-  private closeTimer?: ReturnType<typeof setTimeout>;
-  private readonly host = inject(ElementRef).nativeElement as HTMLElement;
   readonly scrolled = signal(false);
   readonly menuOpen = signal(false);
   readonly active = signal('home');
@@ -56,19 +45,5 @@ export class Navbar {
     event.preventDefault();
     scrollToSection(id);
     this.menuOpen.set(false);
-    this.megaOpen.set(false);
-  }
-
-  // Hover opens the menu; a short delay on leave lets the pointer travel to the panel.
-  openMega(): void {
-    clearTimeout(this.closeTimer);
-    this.megaOpen.set(true);
-  }
-  closeMegaSoon(): void {
-    this.closeTimer = setTimeout(() => this.megaOpen.set(false), 150);
-  }
-
-  onDocumentClick(event: Event): void {
-    if (!this.host.contains(event.target as Node)) this.megaOpen.set(false);
   }
 }

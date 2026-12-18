@@ -3,20 +3,19 @@ import { Navbar } from './sections/navbar/navbar';
 import { Header } from './sections/header/header';
 import { About } from './sections/about/about';
 import { Skills } from './sections/skills/skills';
-import { Services } from './sections/services/services';
+import { KnowHow } from './sections/knowhow/knowhow';
+import { Experience } from './sections/experience/experience';
 import { Projects } from './sections/projects/projects';
-import { Team } from './sections/team/team';
-import { Testimonial } from './sections/testimonial/testimonial';
+import { Security } from './sections/security/security';
 import { Contact } from './sections/contact/contact';
 import { Footer } from './sections/footer/footer';
 import { Icon } from './shared/icon';
-import { TranslatePipe } from './core/i18n';
 import { ThemeService } from './core/theme';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.html',
-  imports: [Icon, TranslatePipe, Navbar, Header, About, Skills, Services, Projects, Team, Testimonial, Contact, Footer],
+  imports: [Icon, Navbar, Header, About, Skills, KnowHow, Experience, Projects, Security, Contact, Footer],
   host: { '(window:scroll)': 'onScroll()' },
 })
 export class App {

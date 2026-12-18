@@ -1,52 +1,39 @@
-import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
-import { profile } from '../../data';
-import { I18n, TranslatePipe } from '../../core/i18n';
+import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
+import { profile, roadmap, stats } from '../../data';
 import { Icon } from '../../shared/icon';
 import { CountUpDirective } from '../../shared/count-up.directive';
-import { InViewDirective } from '../../shared/in-view.directive';
+import { scrollToSection } from '../../shared/scroll';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.html',
-  imports: [Icon, CountUpDirective, InViewDirective, TranslatePipe],
-  host: { '(document:keydown.escape)': 'closeVideo()' },
+  imports: [Icon, CountUpDirective],
 })
 export class Header implements OnInit {
   readonly profile = profile;
+  readonly stats = stats;
   readonly typed = signal('');
-  readonly videoOpen = signal(false);
-  readonly barsVisible = signal(false);
-  readonly bars = [
-    { height: 55, color: 'bg-white/85' },
-    { height: 75, color: 'bg-primary shadow-neon-blue' },
-    { height: 100, color: 'bg-accent shadow-neon-red' },
-  ];
+  /** True when public/img/photo.jpg is missing: the initials are shown instead. */
+  readonly photoFailed = signal(false);
+  /** Overall progress of the security roadmap, shown in the hero terminal. */
+  readonly cyberProgress = Math.round(roadmap.reduce((sum, s) => sum + s.progress, 0) / roadmap.length);
+  readonly currentStep = roadmap.find((s) => s.status === 'progress') ?? roadmap.find((s) => s.status === 'todo');
+  readonly ticks = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+  /** At least one lit tick once the roadmap has started. */
+  readonly cyberTicks = Math.max(this.cyberProgress > 0 ? 1 : 0, Math.round(this.cyberProgress / 10));
 
-  private readonly i18n = inject(I18n);
-  private readonly sanitizer = inject(DomSanitizer);
   private readonly destroyRef = inject(DestroyRef);
-
-  // The iframe only gets a URL while the modal is open, so closing it stops the video.
-  readonly videoSrc = computed(() =>
-    this.videoOpen()
-      ? this.sanitizer.bypassSecurityTrustResourceUrl(`${profile.videoUrl}?autoplay=1&modestbranding=1&showinfo=0`)
-      : null,
-  );
 
   ngOnInit(): void {
     this.startTyping();
   }
 
-  openVideo(): void {
-    this.videoOpen.set(true);
+  go(event: Event, id: string): void {
+    event.preventDefault();
+    scrollToSection(id);
   }
 
-  closeVideo(): void {
-    this.videoOpen.set(false);
-  }
-
-  /** Replaces typed.js: types each role, erases it, then moves on to the next one. */
+  /** Types each role, erases it, then moves on to the next one. */
   private startTyping(): void {
     const roles = profile.roles;
     let role = 0;
@@ -55,20 +42,18 @@ export class Header implements OnInit {
     let timer: ReturnType<typeof setTimeout>;
 
     const step = () => {
-      // Read the language on every tick, so switching FR/EN updates the typed text.
-      const word = this.i18n.t(roles[role]);
-      chars = Math.min(chars, word.length);
+      const word = roles[role];
       chars += deleting ? -1 : 1;
       this.typed.set(word.slice(0, chars));
 
-      let delay = deleting ? 20 : 100;
+      let delay = deleting ? 20 : 90;
       if (!deleting && chars === word.length) {
         deleting = true;
-        delay = 1500;
+        delay = 1600;
       } else if (deleting && chars === 0) {
         deleting = false;
         role = (role + 1) % roles.length;
-        delay = 500;
+        delay = 400;
       }
       timer = setTimeout(step, delay);
     };

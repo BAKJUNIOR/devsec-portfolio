@@ -12,7 +12,7 @@ export class ThemeService {
     effect(() => {
       const theme = this.theme();
       document.documentElement.classList.toggle('dark', theme === 'dark');
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0b0d10' : '#f4f4f4');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#000000' : '#f4f4f4');
       localStorage.setItem(KEY, theme);
     });
   }

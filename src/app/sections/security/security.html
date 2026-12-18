@@ -1,0 +1,125 @@
+<section id="security" class="container-page pb-20 lg:pb-28">
+  <div class="panel-dark relative overflow-hidden rounded-[2rem] border border-white/10 p-6 sm:p-10 lg:p-14">
+    <!-- grid + glow background -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgb(0_123_255/0.09)_1px,transparent_1px),linear-gradient(to_bottom,rgb(0_123_255/0.09)_1px,transparent_1px)] bg-[size:2.5rem_2.5rem] [mask-image:radial-gradient(80%_60%_at_50%_0%,black,transparent)]"></div>
+
+    <!-- Heading -->
+    <div class="mb-12 grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end" appReveal>
+      <div>
+        <p class="eyebrow mb-6 text-primary-light!">Volet sécurité</p>
+        <h2 class="heading text-[clamp(2.25rem,1.6rem+2.4vw,3.5rem)] text-white">
+          Du code sécurisé à la <span class="text-accent neon-text">lutte contre la cybercriminalité</span>
+        </h2>
+        <p class="mt-6 max-w-2xl leading-[1.8] text-slate-400">
+          Développeur, je sécurise déjà les applications que je construis. Je suis maintenant un plan de formation
+          de 6 à 12 mois pour devenir opérationnel en sécurité offensive, en investigation numérique et en réponse à incident.
+        </p>
+      </div>
+      <div class="terminal p-6">
+        <p class="text-slate-500"># progression globale</p>
+        <p class="mt-1 flex items-baseline justify-between"><span class="text-white">roadmap_cyber</span><span class="text-2xl font-bold text-white">{{ overall }}%</span></p>
+        <div class="mt-3 h-2 overflow-hidden rounded-full bg-white/10" (appInView)="visible.set(true)">
+          <div class="h-full rounded-full bg-linear-to-r from-primary to-accent shadow-neon-red transition-[width] duration-[1.5s] ease-(--ease-out-quint)" [style.width.%]="visible() ? overall : 0"></div>
+        </div>
+        <p class="mt-3 text-xs text-slate-400">{{ doneCount }}/{{ roadmap.length }} étapes terminées · OWASP · Pentest · Forensic · Security+ · eJPT</p>
+      </div>
+    </div>
+
+    <!-- 1. Current security skills -->
+    <h3 class="mb-5 flex items-center gap-3 font-mono text-sm tracking-wide text-ok uppercase">
+      <svg appIcon="circle-check" [size]="18"></svg> Acquis : la sécurité dans mes projets
+    </h3>
+    <div class="mb-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      @for (s of skills; track s.title; let i = $index) {
+        <div class="group rounded-[1.25rem] border border-white/10 bg-white/[0.03] p-5 backdrop-blur transition-colors hover:border-primary/60 hover:bg-primary/10" appReveal [revealDelay]="(i * 0.06) + 's'">
+          <div class="mb-3 flex items-center gap-3">
+            <span class="grid size-10 place-items-center rounded-xl bg-primary/20 text-primary-light group-hover:shadow-neon-blue"><svg [appIcon]="s.icon" [size]="19"></svg></span>
+            <p class="font-semibold tracking-[-0.02em] text-white">{{ s.title }}</p>
+          </div>
+          <p class="text-sm leading-[1.65] text-slate-400">{{ s.text }}</p>
+        </div>
+      }
+    </div>
+
+    <!-- 2. Roadmap -->
+    <h3 class="mb-5 flex items-center gap-3 font-mono text-sm tracking-wide text-warn uppercase">
+      <svg appIcon="route" [size]="18"></svg> Roadmap de formation (6 – 12 mois)
+    </h3>
+    <ol class="mb-14 grid gap-4 lg:grid-cols-5">
+      @for (step of roadmap; track step.title; let i = $index) {
+        <li class="relative flex flex-col rounded-[1.25rem] border bg-black/40 p-5 backdrop-blur"
+            [class]="step.status === 'progress' ? 'border-warn/60 shadow-[0_0_1.5rem_rgb(245_158_11/0.15)]' : step.status === 'done' ? 'border-ok/50' : 'border-white/10'"
+            appReveal [revealDelay]="(i * 0.08) + 's'">
+          <div class="mb-4 flex items-center justify-between gap-2">
+            <span class="grid size-10 place-items-center rounded-xl bg-white/5 text-white"><svg [appIcon]="step.icon" [size]="19"></svg></span>
+            <span class="badge" [class]="statusInfo[step.status].css"><svg [appIcon]="statusInfo[step.status].icon" [size]="12" [strokeWidth]="2.5"></svg>{{ statusInfo[step.status].label }}</span>
+          </div>
+          <p class="font-mono text-xs text-primary-light">{{ step.months }}</p>
+          <p class="mt-1 mb-4 font-semibold leading-snug tracking-[-0.02em] text-white">{{ step.title }}</p>
+          <ul class="mb-4 space-y-1.5 text-[0.8125rem] leading-snug text-slate-400">
+            @for (g of step.goals; track g) { <li class="flex gap-2"><span class="text-accent">›</span>{{ g }}</li> }
+          </ul>
+          <div class="mt-auto">
+            <ul class="mb-4 flex flex-wrap gap-1">
+              @for (t of step.tools; track t) { <li class="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[0.6875rem] text-slate-300">{{ t }}</li> }
+            </ul>
+            <div class="flex items-center gap-2.5">
+              <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
+                <div class="h-full rounded-full transition-[width] duration-[1.5s] ease-(--ease-out-quint)"
+                     [class]="step.status === 'done' ? 'bg-ok' : 'bg-linear-to-r from-primary to-warn'"
+                     [style.width.%]="visible() ? step.progress : 0"></div>
+              </div>
+              <span class="font-mono text-xs text-slate-400">{{ step.progress }}%</span>
+            </div>
+          </div>
+        </li>
+      }
+    </ol>
+
+    <!-- 3. Certifications · CTF · log -->
+    <div class="grid gap-4 lg:grid-cols-3">
+      <div class="rounded-[1.25rem] border border-white/10 bg-white/[0.03] p-6">
+        <h3 class="mb-5 flex items-center gap-3 font-semibold text-white"><svg appIcon="award" [size]="20" class="text-accent"></svg>Certifications</h3>
+        <ul class="space-y-4">
+          @for (c of certifications; track c.name) {
+            <li class="flex items-start justify-between gap-3">
+              <div>
+                <p class="leading-snug text-white">{{ c.name }}</p>
+                <p class="font-mono text-xs text-slate-500">{{ c.org }} · {{ c.date }}</p>
+              </div>
+              <span class="badge shrink-0" [class]="statusInfo[c.status].css">{{ statusInfo[c.status].label }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="rounded-[1.25rem] border border-white/10 bg-white/[0.03] p-6">
+        <h3 class="mb-5 flex items-center gap-3 font-semibold text-white"><svg appIcon="flag" [size]="20" class="text-accent"></svg>Entraînement & CTF</h3>
+        <ul class="grid grid-cols-2 gap-3">
+          @for (p of platforms; track p.name) {
+            <li>
+              <a [href]="p.url" target="_blank" rel="noopener" class="block rounded-xl border border-white/10 bg-black/40 p-3.5 transition-colors hover:border-ok/60">
+                <p class="font-mono text-2xl font-bold text-ok">{{ p.value }}</p>
+                <p class="text-sm font-medium text-white">{{ p.name }}</p>
+                <p class="text-xs text-slate-500">{{ p.metric }}</p>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="size-2.5 rounded-full bg-accent"></span><span class="size-2.5 rounded-full bg-warn"></span><span class="size-2.5 rounded-full bg-ok"></span>
+          <span class="ml-2">tail -f journal.log</span>
+        </div>
+        <ul class="space-y-2 p-5">
+          @for (l of log; track $index) {
+            <li><span class="mr-2 text-ok">[{{ l.date }}]</span><span class="text-slate-300">{{ l.text }}</span></li>
+          }
+          <li class="text-slate-500">… à suivre <span class="animate-blink">▍</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,26 +1,28 @@
 <div class="fixed inset-0 z-[100] grid place-items-center bg-paper transition-[opacity,visibility] duration-500"
-     [class]="loading() ? 'visible opacity-100' : 'invisible opacity-0'" role="status" [attr.aria-label]="'common.loading' | t">
-  <span class="size-12 animate-spin rounded-full border-4 border-primary border-r-ink"></span>
+     [class]="loading() ? 'visible opacity-100' : 'invisible opacity-0'" role="status" aria-label="Chargement">
+  <span class="font-mono text-sm text-primary">&gt;_ initialisation<span class="animate-blink">…</span></span>
 </div>
 
-<!-- Yellow paint splash in the top-left corner of the page (from the original template) -->
-<div aria-hidden="true"
-     class="pointer-events-none absolute top-0 left-0 -z-10 h-[20rem] w-[26rem] max-w-full bg-[url(/img/splash-red.png)] bg-contain bg-left-top bg-no-repeat sm:h-[25.5rem] sm:w-[34rem] dark:opacity-80"></div>
+<!-- Neon glows behind the hero -->
+<div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[48rem] overflow-hidden">
+  <div class="absolute -top-40 -left-40 size-[36rem] rounded-full bg-primary/15 blur-3xl"></div>
+  <div class="absolute top-20 -right-40 size-[30rem] rounded-full bg-accent/10 blur-3xl"></div>
+</div>
 
 <app-navbar />
 <main>
   <app-header />
   <app-about />
   <app-skills />
-  <app-services />
+  <app-knowhow />
+  <app-experience />
   <app-projects />
-  <app-team />
-  <app-testimonial />
+  <app-security />
   <app-contact />
 </main>
 <app-footer />
 
-<a href="#" [attr.aria-label]="'common.backToTop' | t" (click)="toTop($event)"
+<a href="#" aria-label="Haut de page" (click)="toTop($event)"
    class="btn btn-circle btn-ink fixed right-6 bottom-6 z-40 shadow-float transition-all duration-300 hover:border-accent hover:bg-accent hover:text-white dark:hover:shadow-neon-red md:right-10 md:bottom-10"
    [class]="showBackToTop() ? 'visible translate-y-0 opacity-100' : 'invisible translate-y-4 opacity-0'">
   <svg appIcon="arrow-up" [size]="20"></svg>
