@@ -1,0 +1,53 @@
+<section id="project" class="container-page pb-20 lg:pb-28">
+  <div class="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" appReveal>
+    <div>
+      <p class="eyebrow mb-6">{{ 'projects.eyebrow' | t }}</p>
+      <h2 class="heading text-[clamp(2.25rem,1.6rem+2.4vw,3.75rem)]">{{ 'projects.title' | t }}</h2>
+    </div>
+    <div class="flex flex-wrap gap-2.5" role="group" [attr.aria-label]="'projects.filter' | t">
+      @for (f of filters; track f.value) {
+        <button type="button" class="btn btn-sm px-6" (click)="filter.set(f.value)" [attr.aria-pressed]="filter() === f.value"
+                [class]="filter() === f.value ? 'btn-ink' : 'btn-outline'">{{ f.label | t }}</button>
+      }
+    </div>
+  </div>
+
+  <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3" appReveal revealDelay="0.1s">
+    @for (p of visible(); track p.image; let i = $index) {
+      <div class="group relative animate-zoom-in overflow-hidden rounded-[2rem]">
+        <img class="aspect-[4/3.4] w-full object-cover transition-transform duration-700 ease-(--ease-out-quint) group-hover:scale-105" [src]="p.image" alt="">
+        <div class="absolute inset-0 flex items-end justify-between bg-linear-to-t from-night/90 via-primary/20 to-transparent p-6 opacity-0
+                    transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
+          <span class="rounded-full bg-white/15 px-4 py-1.5 text-sm font-medium text-white backdrop-blur">
+            {{ (p.category === 'ui' ? 'projects.ui' : 'projects.graphic') | t }}
+          </span>
+          <div class="flex gap-2">
+            <a [href]="p.image" (click)="open(i, $event)" [attr.aria-label]="'projects.zoom' | t"
+               class="grid size-12 place-items-center rounded-full bg-white text-night transition-all hover:bg-primary hover:text-white hover:shadow-neon-blue">
+              <svg appIcon="eye" [size]="20"></svg>
+            </a>
+            <a [href]="p.link || '#project'" [attr.aria-label]="'projects.open' | t"
+               class="grid size-12 place-items-center rounded-full bg-accent text-white transition-all hover:shadow-neon-red">
+              <svg appIcon="arrow-right" [size]="20" class="-rotate-45"></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+@if (lightbox() !== null) {
+  <div class="fixed inset-0 z-[60] flex animate-fade-in items-center justify-center bg-night/90 p-4"
+       role="dialog" aria-modal="true" [attr.aria-label]="'projects.lightbox' | t" (click)="closeLightbox()">
+    <img class="max-h-[80vh] max-w-[90vw] animate-zoom-in rounded-[1.5rem]" [src]="visible()[lightbox()!].image" alt=""
+         (click)="$event.stopPropagation()">
+    <div class="absolute bottom-6 left-1/2 flex -translate-x-1/2 gap-3" (click)="$event.stopPropagation()">
+      <button type="button" class="btn btn-arrow btn-outline-light" [attr.aria-label]="'common.previous' | t" (click)="move(-1)"><svg appIcon="arrow-left" [size]="22"></svg></button>
+      <button type="button" class="btn btn-arrow btn-light" [attr.aria-label]="'common.next' | t" (click)="move(1)"><svg appIcon="arrow-right" [size]="22"></svg></button>
+    </div>
+    <button type="button" class="btn btn-circle btn-light absolute top-5 right-5" [attr.aria-label]="'common.close' | t" (click)="closeLightbox()">
+      <svg appIcon="x" [size]="20"></svg>
+    </button>
+  </div>
+}

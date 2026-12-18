@@ -1,0 +1,76 @@
+<!-- Call to action (same panel as the MAC template) -->
+<section class="px-2 pt-2 sm:px-4 sm:pt-4">
+  <div class="panel-dark mx-auto flex max-w-(--container-panel) flex-wrap items-center justify-between gap-8 rounded-[2rem] bg-[url(/images/bg-3.jpg)] bg-center px-6 py-14 md:px-10 lg:min-h-[14.625rem] lg:ps-16 lg:pe-[6.3rem]"
+       appReveal>
+    <h2 class="display text-[clamp(2.75rem,1.4rem+4.4vw,5.75rem)] font-medium text-white">{{ 'footer.cta' | t }}</h2>
+    <a [href]="'mailto:' + profile.email" class="btn btn-light w-[13.6875rem] justify-between px-[1.375rem]">
+      {{ 'footer.start' | t }} <svg appIcon="arrow-right" [size]="24"></svg>
+    </a>
+  </div>
+</section>
+
+<footer class="container-page pt-16 pb-8 lg:pt-[5.3125rem]">
+  <div class="grid gap-14 xl:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] xl:gap-20">
+    <div>
+      <app-logo size="lg" />
+      <p class="mt-6 text-[0.9375rem] leading-[1.6] text-subtle">{{ 'footer.about' | t }}</p>
+      <ul class="mt-8 flex gap-2.5">
+        @for (s of profile.socials; track s.icon) {
+          <li>
+            <a [href]="s.url || '#contact'" [attr.aria-label]="s.label"
+               class="chip">
+              <svg [appIcon]="s.icon" [size]="15"></svg>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,1.6fr)]">
+      <nav [attr.aria-label]="'footer.navigation' | t">
+        <h2 class="text-lg font-semibold">{{ 'footer.navigation' | t }}</h2>
+        <ul class="mt-6 space-y-3.5">
+          @for (l of links; track l.id) {
+            <li><a [href]="'#' + l.id" (click)="go($event, l.id)" class="text-subtle transition-colors hover:text-ink">{{ l.label | t }}</a></li>
+          }
+        </ul>
+      </nav>
+      <nav [attr.aria-label]="'footer.services' | t">
+        <h2 class="text-lg font-semibold">{{ 'footer.services' | t }}</h2>
+        <ul class="mt-6 space-y-3.5">
+          @for (s of services; track s.icon) {
+            <li><a href="#service" (click)="go($event, 'service')" class="text-subtle transition-colors hover:text-ink">{{ s.title | t }}</a></li>
+          }
+        </ul>
+      </nav>
+      <div class="col-span-2 sm:col-span-1">
+        <h2 class="text-lg font-semibold">{{ 'footer.contact' | t }}</h2>
+        <ul class="mt-6 flex flex-col gap-3.5">
+          @for (c of contact; track c.icon) {
+            <li class="flex gap-3">
+              <span class="grid size-6 shrink-0 place-items-center"><svg [appIcon]="c.icon" [size]="15"></svg></span>
+              @if (c.href) {
+                <a [href]="c.href" class="text-subtle transition-colors hover:text-ink">{{ c.label | t }}</a>
+              } @else {
+                <span class="text-subtle">{{ c.label | t }}</span>
+              }
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-14 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line pt-6 text-sm text-subtle">
+    <p>
+      &copy; {{ year }} DevSec
+      <span class="mx-1.5" aria-hidden="true">·</span>
+      <!-- The original template's CC BY 4.0 licence requires keeping this credit link. -->
+      {{ 'footer.designed' | t }} <a class="text-ink hover:underline" href="https://htmlcodex.com">HTML Codex</a>
+    </p>
+    <p class="flex items-center gap-1">
+      {{ 'footer.made' | t }} <svg appIcon="heart" [size]="13" class="text-danger"></svg><span class="sr-only">{{ 'footer.love' | t }}</span> · {{ 'footer.distributed' | t }}
+      <a href="https://themewagon.com" target="_blank" rel="noopener" class="text-ink hover:underline">ThemeWagon</a>
+    </p>
+  </div>
+</footer>

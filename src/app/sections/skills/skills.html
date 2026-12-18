@@ -1,0 +1,50 @@
+<section id="skill" class="container-page pb-20 lg:pb-28">
+  <div class="mb-12 grid gap-6 lg:grid-cols-2 lg:items-end" appReveal>
+    <div>
+      <p class="eyebrow mb-6">{{ 'skills.eyebrow' | t }}</p>
+      <h2 class="heading text-[clamp(2.25rem,1.6rem+2.4vw,3.75rem)]">{{ 'skills.title' | t }}</h2>
+    </div>
+    <p class="max-w-xl leading-[1.8] text-subtle lg:justify-self-end">{{ 'skills.text' | t }}</p>
+  </div>
+
+  <div class="grid gap-5 lg:grid-cols-2">
+    <div class="card p-7 md:p-10" appReveal revealDelay="0.1s">
+      <h3 class="mb-8 text-2xl tracking-[-0.03em]">{{ 'skills.mine' | t }}</h3>
+      <div class="grid gap-x-10 gap-y-7 md:grid-cols-2" (appInView)="barsVisible.set(true)">
+        @for (s of skills; track s.name) {
+          <div>
+            <div class="mb-3 flex justify-between font-semibold"><span>{{ s.name }}</span><span class="text-subtle">{{ s.value }}%</span></div>
+            <div class="h-1.5 overflow-hidden rounded-full bg-line" role="progressbar" [attr.aria-label]="s.name"
+                 [attr.aria-valuenow]="s.value" aria-valuemin="0" aria-valuemax="100">
+              <div class="h-full rounded-full bg-ink transition-[width] duration-[2s] ease-(--ease-out-quint)"
+                   [style.width.%]="barsVisible() ? s.value : 0"></div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="card p-7 md:p-10" appReveal revealDelay="0.2s">
+      <div class="mb-8 grid grid-cols-2 rounded-full bg-muted p-1.5" role="tablist">
+        @for (t of tabs; track t.id) {
+          <button type="button" role="tab" class="h-12 rounded-full font-semibold tracking-[-0.02em] transition-colors duration-300"
+                  [class]="tab() === t.id ? 'bg-ink text-on-ink' : 'text-ink hover:text-subtle'"
+                  [attr.aria-selected]="tab() === t.id" (click)="tab.set(t.id)">{{ t.label | t }}</button>
+        }
+      </div>
+      @for (key of [tab()]; track key) {
+        <ul class="grid animate-fade-in gap-3 sm:grid-cols-2" role="tabpanel">
+          @for (item of timeline(); track item.title) {
+            <li class="flex items-start gap-3.5 rounded-2xl p-3 transition-colors hover:bg-muted">
+              <span class="icon-tile"><svg [appIcon]="tab() === 'experience' ? 'route' : 'book-open'" [size]="20"></svg></span>
+              <div>
+                <p class="font-semibold tracking-[-0.02em]">{{ item.title | t }}</p>
+                <p class="text-sm text-subtle">{{ item.place }} · {{ item.period }}</p>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+</section>

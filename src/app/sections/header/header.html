@@ -1,0 +1,83 @@
+<section id="home" class="container-page grid items-center gap-12 pt-10 pb-20 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.1fr)] lg:pt-14 lg:pb-28">
+  <!-- @container: the name's font size follows this column's width so it always stays on one line -->
+  <div class="@container">
+    <p class="eyebrow mb-6">{{ 'hero.hello' | t }}</p>
+    <h1 class="display mb-5 text-[min(11.5cqi,5.5rem)] whitespace-nowrap">{{ profile.name }}</h1>
+    <p class="heading mb-6 min-h-[1.2em] text-[clamp(1.75rem,1.3rem+1.6vw,2.75rem)] text-primary">
+      <span class="neon-text">{{ typed() }}</span><span class="ml-0.5 animate-blink font-normal text-accent neon-text" aria-hidden="true">|</span>
+    </p>
+    <p class="mb-10 max-w-[28rem] leading-[1.8] text-subtle">{{ 'hero.intro' | t }}</p>
+    <div class="flex flex-wrap items-center gap-x-10 gap-y-5">
+      <a href="" class="btn btn-ink min-w-[13.25rem] justify-between px-6 pl-7">{{ 'hero.cv' | t }} <svg appIcon="arrow-right" [size]="22"></svg></a>
+      <button type="button" class="group flex items-center gap-3" (click)="openVideo()">
+        <span class="relative grid size-12 place-items-center rounded-full bg-accent text-white dark:shadow-neon-red">
+          <span class="absolute inset-0 animate-pulse-ring rounded-full bg-accent" aria-hidden="true"></span>
+          <svg appIcon="play" [size]="18" class="relative ml-0.5"></svg>
+        </span>
+        <span class="link-underline">{{ 'hero.video' | t }}</span>
+      </button>
+    </div>
+
+    <div class="mt-14 flex items-center gap-6">
+      <p class="text-[0.9375rem] leading-snug font-medium" [innerHTML]="'hero.follow' | t"></p>
+      <ul class="flex gap-2.5">
+        @for (s of profile.socials; track s.icon) {
+          <li><a [href]="s.url || '#contact'" [attr.aria-label]="s.label" class="chip"><svg [appIcon]="s.icon" [size]="15"></svg></a></li>
+        }
+      </ul>
+    </div>
+  </div>
+
+  <!-- Right column: photo + stat card + dark panel, same composition as the MAC hero -->
+  <div class="grid grid-cols-1 gap-5 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+    <div class="relative">
+      <!-- Photo on an electric-blue → black gradient with a neon-red splash and glows -->
+      <div class="relative h-full min-h-[24rem] overflow-hidden rounded-[2rem] bg-linear-to-br from-primary via-primary-darker to-night sm:min-h-[28rem] lg:min-h-[32rem]">
+        <div class="absolute inset-0 bg-[radial-gradient(60%_50%_at_85%_15%,rgb(255_7_58/0.55),transparent_70%),radial-gradient(70%_60%_at_10%_100%,rgb(0_123_255/0.6),transparent_70%)]" aria-hidden="true"></div>
+        <div class="absolute -top-6 -left-10 h-[85%] w-[120%] bg-[url(/img/splash-red.png)] bg-contain bg-left-top bg-no-repeat opacity-90" aria-hidden="true"></div>
+        <div class="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-night/60 to-transparent" aria-hidden="true"></div>
+        <img class="absolute inset-0 h-full w-full scale-[1.35] origin-[50%_30%] object-cover object-[50%_10%] drop-shadow-[0_0_2rem_rgb(0_123_255/0.45)]" src="img/profile-neon.png" [alt]="'hero.portrait' | t: { name: profile.name }">
+      </div>
+      <span class="absolute -top-5 -left-3 grid size-24 place-items-center rounded-full bg-night text-accent shadow-float ring-1 ring-white/10 sm:-left-8 dark:shadow-neon-red">
+        <svg appIcon="trending-up" [size]="40" [strokeWidth]="2.25"></svg>
+      </span>
+    </div>
+
+    <div class="flex flex-col justify-center rounded-[2rem] bg-muted p-7 lg:p-9">
+      <p class="display text-[clamp(3.5rem,2.5rem+3vw,5rem)]">{{ profile.years }}+</p>
+      <p class="mt-4 mb-5 leading-[1.5] text-subtle">{{ 'hero.years' | t }}</p>
+      <div class="h-1 overflow-hidden rounded-full bg-line"><div class="h-full w-2/3 rounded-full bg-linear-to-r from-primary to-accent dark:shadow-neon-blue"></div></div>
+    </div>
+
+    <div class="panel-dark relative flex min-h-[12rem] items-end justify-between gap-6 overflow-hidden rounded-[2rem] bg-[url(/images/bg-1.png)] p-7 sm:col-span-2 sm:pr-5 sm:pb-0"
+         (appInView)="barsVisible.set(true)">
+      <div class="pb-7">
+        <p class="eyebrow mb-4 text-white!">{{ 'hero.clients' | t }}</p>
+        <p class="heading text-[clamp(1.5rem,1.2rem+1vw,2rem)]">
+          <span [appCountUp]="profile.happyClients"></span>+ <span [innerHTML]="'hero.clientsText' | t"></span>
+        </p>
+      </div>
+      <div class="hidden h-36 items-end gap-2.5 sm:flex" aria-hidden="true">
+        @for (bar of bars; track bar.height; let i = $index) {
+          <span class="w-14 origin-bottom" [style.height.%]="bar.height"
+                [class]="bar.color + ' ' + (barsVisible() ? 'animate-rise' : 'invisible')"
+                [style.animation-delay]="i * 120 + 'ms'"></span>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+@if (videoOpen()) {
+  <div class="fixed inset-0 z-[60] grid animate-fade-in place-items-center bg-night/85 p-4"
+       role="dialog" aria-modal="true" [attr.aria-label]="'hero.videoTitle' | t" (click)="closeVideo()">
+    <div class="relative w-full max-w-4xl animate-zoom-in" (click)="$event.stopPropagation()">
+      <button type="button" class="btn btn-circle btn-light absolute -top-16 right-0" [attr.aria-label]="'common.close' | t" (click)="closeVideo()">
+        <svg appIcon="x" [size]="20"></svg>
+      </button>
+      <div class="aspect-video overflow-hidden rounded-[1.5rem] bg-black">
+        <iframe class="size-full" [src]="videoSrc()" [title]="'hero.videoTitle' | t" allowfullscreen allow="autoplay"></iframe>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,161 @@
+@import 'tailwindcss';
+
+/* `dark:` follows the .dark class set by ThemeService, not the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * DevSec theme — MAC layout language (grain, pills, rounded panels) with a 3-colour palette:
+ *   Noir profond #000000 · Bleu électrique #007BFF · Rouge néon #FF073A
+ * Light mode: black buttons, blue and red accents. Dark mode: black page, blue/red neon buttons and glows.
+ */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: #007bff; /* bleu électrique */
+  --color-primary-light: #4da3ff;
+  --color-primary-dark: #0062cc;
+  --color-primary-darker: #004a99;
+  --color-accent: #ff073a; /* rouge néon */
+  --color-accent-dark: #d4002c;
+  /* These flip in dark mode (see .dark below) */
+  --color-ink: #000000; /* noir profond: main text, dark buttons */
+  --color-on-ink: #ffffff; /* text on ink */
+  --color-surface: #ffffff; /* cards */
+  --color-paper: #f4f4f4; /* page */
+  /* Fixed: dark panels never change */
+  --color-night: #000000;
+  --color-muted: #f0f0f0;
+  --color-line: #e6e6e6;
+  --color-subtle: #878c91;
+  --color-danger: #ff073a;
+
+  --container-page: 90rem;
+  --container-panel: 88rem;
+  --shadow-float: 0 1.25rem 2.5rem -0.5rem rgb(0 0 0 / 0.35);
+  --shadow-neon-blue: 0 0 0 1px rgb(0 123 255 / 0.6), 0 0 1.25rem rgb(0 123 255 / 0.55), 0 0 3rem rgb(0 123 255 / 0.25);
+  --shadow-neon-red: 0 0 0 1px rgb(255 7 58 / 0.6), 0 0 1.25rem rgb(255 7 58 / 0.55), 0 0 3rem rgb(255 7 58 / 0.25);
+  --shadow-menu: 0 1.875rem 3.75rem -1.25rem rgb(1 2 5 / 0.25), 0 0 0 1px rgb(1 2 5 / 0.06);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-fade-in: fade-in 0.6s ease both;
+  --animate-zoom-in: zoom-in 0.5s var(--ease-out-quint) both;
+  --animate-rise: rise 0.9s var(--ease-out-quint) both;
+  --animate-pulse-ring: pulse-ring 1.6s ease-out infinite;
+  --animate-blink: blink 0.8s step-end infinite;
+
+  @keyframes fade-in { from { opacity: 0; } }
+  @keyframes fade-in-up { from { opacity: 0; translate: 0 1.5rem; } }
+  @keyframes zoom-in { from { opacity: 0; scale: 0.94; } }
+  @keyframes rise { from { scale: 1 0; } }
+  @keyframes pulse-ring { to { scale: 1.7; opacity: 0; } }
+  @keyframes blink { 50% { opacity: 0; } }
+}
+
+/* ---------- Dark mode palette ---------- */
+.dark {
+  color-scheme: dark;
+  --color-ink: #f5f7fa;
+  --color-on-ink: #000000;
+  --color-surface: #0c0e12;
+  --color-paper: #000000;
+  --color-muted: #15181e;
+  --color-line: #23272f;
+  --color-subtle: #8d949e;
+}
+
+@layer base {
+  :root { color-scheme: light; }
+  /* keep the paper grain, darkened */
+  .dark body { background-blend-mode: multiply; }
+  body { transition: background-color 0.3s, color 0.3s; }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    line-height: 1.6;
+    /* the MAC paper grain */
+    background-image: url('/images/noise.jpg');
+    background-size: 18.75rem;
+  }
+  h1, h2, h3, h4, h5, h6 { @apply font-medium text-ink; }
+  :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+  ::selection { background: var(--color-primary); color: #fff; }
+}
+
+/* ---------- Layout ---------- */
+@utility container-page {
+  @apply mx-auto w-full max-w-(--container-page) px-5 md:px-10 xl:px-20;
+}
+
+/* ---------- Typography ---------- */
+@utility display {
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+@utility heading {
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+@utility eyebrow {
+  @apply flex items-center gap-3 text-sm font-semibold text-ink;
+  &::before { content: ''; @apply h-0.5 w-12 rounded-full bg-accent; }
+  :where(.dark) &::before { box-shadow: 0 0 0.6rem var(--color-accent); }
+}
+
+/* ---------- Buttons: pills, 56px tall ---------- */
+@utility btn {
+  @apply inline-flex h-14 shrink-0 cursor-pointer items-center justify-center gap-3 rounded-full border px-11 font-semibold tracking-[-0.02em] whitespace-nowrap transition-colors duration-300;
+}
+@utility btn-sm { @apply h-12 px-8; }
+/* Main button. Light: black → blue on hover. Dark: neon blue → neon red on hover. */
+@utility btn-ink {
+  @apply border-ink bg-ink text-on-ink hover:border-primary hover:bg-primary hover:text-white;
+  @apply dark:border-primary dark:bg-primary dark:text-white dark:shadow-neon-blue dark:hover:border-accent dark:hover:bg-accent dark:hover:shadow-neon-red;
+}
+@utility btn-outline {
+  @apply border-ink bg-transparent text-ink hover:border-accent hover:bg-accent hover:text-white;
+  @apply dark:border-white/25 dark:hover:border-accent dark:hover:bg-transparent dark:hover:text-accent dark:hover:shadow-neon-red;
+}
+@utility btn-light { @apply border-white bg-white text-night hover:border-primary hover:bg-primary hover:text-white hover:shadow-neon-blue; }
+@utility btn-red { @apply border-accent bg-accent text-white hover:shadow-neon-red; }
+@utility btn-circle { @apply size-12 px-0; }
+
+@utility link-underline {
+  @apply font-semibold tracking-[-0.02em] underline decoration-1 underline-offset-[0.3em] transition-colors hover:decoration-accent hover:text-accent;
+}
+
+/* ---------- Surfaces ---------- */
+@utility card { @apply rounded-[1.5rem] bg-surface; }
+/* Dark panel with blue + red neon light leaks (like a car under neon tubes) */
+@utility panel-dark {
+  @apply relative isolate bg-night bg-cover bg-no-repeat text-white;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 80% at 100% 100%, rgb(0 123 255 / 0.35), transparent 70%),
+      radial-gradient(45% 70% at 0% 0%, rgb(255 7 58 / 0.25), transparent 70%);
+  }
+}
+@utility icon-tile {
+  @apply grid size-11 shrink-0 place-items-center rounded-[0.875rem] bg-primary/12 text-primary transition-all duration-300 dark:bg-primary/15;
+}
+/* round white/dark chip used for social links and contact icons */
+@utility chip {
+  @apply grid size-10 shrink-0 place-items-center rounded-full bg-surface text-ink transition-all hover:bg-primary hover:text-white dark:hover:shadow-neon-blue;
+}
+
+@utility form-field {
+  @apply w-full rounded-2xl border border-transparent bg-surface px-5 py-4 text-ink shadow-[0_0_0_1px_rgb(1_2_5/0.06)] outline-none dark:shadow-[0_0_0_1px_rgb(255_255_255/0.08)] transition placeholder:text-subtle focus:border-primary dark:focus:shadow-neon-blue;
+}
+@utility btn-outline-light { @apply border-white/40 bg-transparent text-white hover:border-accent hover:text-accent hover:shadow-neon-red; }
+@utility btn-arrow { @apply w-[5.375rem] px-0; }
+
+/* Neon text glow, used on a few headline words in dark mode */
+@utility neon-text {
+  :where(.dark) & { text-shadow: 0 0 0.35em currentColor, 0 0 1.2em color-mix(in srgb, currentColor 45%, transparent); }
+}

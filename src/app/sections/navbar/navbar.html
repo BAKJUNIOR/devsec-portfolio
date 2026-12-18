@@ -1,0 +1,123 @@
+<header class="sticky top-0 z-50 transition-[background-color,box-shadow] duration-300"
+        [class]="scrolled() || menuOpen() ? 'bg-paper/85 shadow-[0_1px_0_rgb(1_2_5/0.06)] backdrop-blur-md dark:shadow-[0_1px_0_rgb(255_255_255/0.06)]' : ''">
+  <div class="container-page flex h-20 items-center justify-between gap-4">
+    <a href="#home" [attr.aria-label]="'nav.home' | t" (click)="go($event, 'home')"><app-logo /></a>
+
+    <nav class="hidden xl:block" [attr.aria-label]="'nav.main' | t">
+      <ul class="flex items-center gap-7">
+        @for (link of links; track link.id) {
+          @if (link.id === 'service') {
+            <!-- Services mega menu (same pattern as the MAC template) -->
+            <li class="relative" (mouseenter)="openMega()" (mouseleave)="closeMegaSoon()">
+              <button type="button" (click)="megaOpen.set(!megaOpen())" aria-controls="services-menu"
+                      [attr.aria-expanded]="megaOpen()" [attr.aria-current]="active() === link.id ? 'true' : null"
+                      class="relative flex items-center gap-1 py-2 font-medium tracking-[-0.02em] transition-colors hover:text-subtle
+                             after:absolute after:-bottom-0.5 after:left-[calc(50%-0.6rem)] after:size-1.5 after:-translate-x-1/2 after:rounded-full
+                             after:bg-accent after:shadow-[0_0_0.5rem_var(--color-accent)] after:transition-[scale] after:duration-300"
+                      [class]="megaOpen() || active() === link.id ? 'after:scale-100' : 'after:scale-0'">
+                {{ link.label | t }}
+                <svg appIcon="chevron-down" [size]="16" class="transition-transform duration-300 ease-(--ease-out-quint)" [class.rotate-180]="megaOpen()"></svg>
+              </button>
+
+              @if (megaOpen()) {
+                <div id="services-menu" [attr.aria-label]="'nav.servicesMenu' | t"
+                     class="card absolute top-[calc(100%+1rem)] -left-6 w-[44rem] origin-top-left animate-zoom-in rounded-[1.5rem] p-2.5 shadow-menu
+                            before:absolute before:inset-x-0 before:-top-[1.125rem] before:h-[1.125rem] dark:ring-1 dark:ring-white/10">
+                  <ul class="grid grid-cols-2">
+                    @for (s of services; track s.icon; let i = $index) {
+                      <li class="animate-[fade-in-up_0.45s_var(--ease-out-quint)_both]" [style.animation-delay]="(60 + i * 45) + 'ms'">
+                        <a href="#service" (click)="go($event, 'service')"
+                           class="group flex items-center gap-3.5 rounded-2xl p-3 transition-colors hover:bg-muted focus-visible:bg-muted">
+                          <span class="icon-tile group-hover:scale-105 group-hover:bg-primary group-hover:text-white dark:group-hover:shadow-neon-blue">
+                            <svg [appIcon]="s.icon" [size]="20"></svg>
+                          </span>
+                          <span class="min-w-0 flex-1">
+                            <span class="block font-semibold tracking-[-0.02em]">{{ s.title | t }}</span>
+                            <span class="block text-sm text-subtle">{{ s.tagline | t }}</span>
+                          </span>
+                          <svg appIcon="arrow-right" [size]="16" class="-translate-x-2 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"></svg>
+                        </a>
+                      </li>
+                    }
+                  </ul>
+                  <a href="#contact" (click)="go($event, 'contact')"
+                     class="panel-dark group mt-1.5 flex items-center justify-between gap-4 overflow-hidden rounded-2xl bg-[url(/images/bg-1.png)] py-4 pr-4 pl-5
+                            animate-[fade-in-up_0.45s_var(--ease-out-quint)_both] [animation-delay:240ms]">
+                    <span>
+                      <span class="block font-semibold tracking-[-0.02em]">{{ 'nav.promoTitle' | t }}</span>
+                      <span class="block text-sm text-white/65">{{ 'nav.promoText' | t }}</span>
+                    </span>
+                    <span class="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-white shadow-neon-red transition-transform duration-300 group-hover:translate-x-1">
+                      <svg appIcon="arrow-right" [size]="18"></svg>
+                    </span>
+                  </a>
+                </div>
+              }
+            </li>
+          } @else {
+          <li>
+            <a [href]="'#' + link.id" (click)="go($event, link.id)"
+               [attr.aria-current]="active() === link.id ? 'true' : null"
+               class="relative py-2 font-medium tracking-[-0.02em] transition-colors hover:text-subtle
+                      after:absolute after:-bottom-0.5 after:left-1/2 after:size-1.5 after:-translate-x-1/2 after:rounded-full
+                      after:bg-accent after:shadow-[0_0_0.5rem_var(--color-accent)] after:transition-[scale] after:duration-300"
+               [class]="active() === link.id ? 'after:scale-100' : 'after:scale-0'">{{ link.label | t }}</a>
+          </li>
+          }
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <!-- Language switch: shows the language you will switch TO -->
+      <button type="button" (click)="i18n.toggle()" [attr.aria-label]="'nav.switchLang' | t" [attr.title]="'nav.switchLang' | t"
+              class="btn btn-circle btn-outline w-auto gap-1.5 px-3.5 text-sm uppercase">
+        <svg appIcon="globe" [size]="17"></svg>{{ i18n.lang() === 'fr' ? 'en' : 'fr' }}
+      </button>
+      <!-- Theme switch -->
+      <button type="button" (click)="theme.toggle()" class="btn btn-circle btn-outline"
+              [attr.aria-label]="(theme.theme() === 'dark' ? 'nav.toLight' : 'nav.toDark') | t"
+              [attr.title]="(theme.theme() === 'dark' ? 'nav.toLight' : 'nav.toDark') | t">
+        <svg [appIcon]="theme.theme() === 'dark' ? 'sun' : 'moon'" [size]="19"></svg>
+      </button>
+
+      <a href="#contact" class="btn btn-sm btn-ink hidden md:inline-flex" (click)="go($event, 'contact')">{{ 'nav.hire' | t }}</a>
+      <button type="button" class="btn btn-circle btn-ink xl:hidden" aria-controls="mobile-menu"
+              [attr.aria-expanded]="menuOpen()" [attr.aria-label]="(menuOpen() ? 'nav.closeMenu' : 'nav.openMenu') | t"
+              (click)="menuOpen.set(!menuOpen())">
+        <svg [appIcon]="menuOpen() ? 'x' : 'menu'" [size]="20"></svg>
+      </button>
+    </div>
+  </div>
+
+  @if (menuOpen()) {
+    <nav id="mobile-menu" class="container-page pb-5 xl:hidden" [attr.aria-label]="'nav.mobile' | t">
+      <ul class="card animate-zoom-in p-2.5 shadow-menu">
+        @for (link of links; track link.id) {
+          <li>
+            <a [href]="'#' + link.id" (click)="go($event, link.id)"
+               class="flex items-center justify-between rounded-2xl px-4 py-3 font-medium transition-colors hover:bg-muted"
+               [class.bg-muted]="active() === link.id">
+              {{ link.label | t }} <svg appIcon="arrow-right" [size]="18"></svg>
+            </a>
+            @if (link.id === 'service') {
+              <ul class="mb-1 grid gap-1 pl-2 sm:grid-cols-2">
+                @for (s of services; track s.icon) {
+                  <li>
+                    <a href="#service" (click)="go($event, 'service')" class="flex items-center gap-3 rounded-2xl p-2 transition-colors hover:bg-muted">
+                      <span class="icon-tile size-9 rounded-xl"><svg [appIcon]="s.icon" [size]="17"></svg></span>
+                      <span class="text-sm">
+                        <span class="block font-semibold">{{ s.title | t }}</span>
+                        <span class="block text-subtle">{{ s.tagline | t }}</span>
+                      </span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            }
+          </li>
+        }
+      </ul>
+    </nav>
+  }
+</header>

@@ -1,0 +1,28 @@
+<section id="team" class="container-page pb-20 lg:pb-28">
+  <div class="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" appReveal>
+    <div>
+      <p class="eyebrow mb-6">{{ 'team.eyebrow' | t }}</p>
+      <h2 class="heading text-[clamp(2.25rem,1.6rem+2.4vw,3.75rem)]">{{ 'team.title' | t }}</h2>
+    </div>
+    <a class="btn btn-outline self-start lg:self-auto" href="#contact">{{ 'team.contact' | t }}</a>
+  </div>
+  <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    @for (m of team; track m.image; let i = $index) {
+      <article class="group card overflow-hidden p-2.5" appReveal [revealDelay]="(i * 0.1) + 's'">
+        <div class="overflow-hidden rounded-[1.25rem]">
+          <img class="aspect-[4/4.2] w-full object-cover object-top transition-transform duration-700 ease-(--ease-out-quint) group-hover:scale-105" [src]="m.image" [alt]="m.name">
+        </div>
+        <div class="flex items-center justify-between px-3.5 pt-4 pb-2.5">
+          <div>
+            <h3 class="text-lg font-semibold tracking-[-0.02em]">{{ m.name }}</h3>
+            <p class="text-sm text-subtle">{{ m.role | t }}</p>
+          </div>
+          <a href="#contact" [attr.aria-label]="'team.contactPerson' | t: { name: m.name }"
+             class="grid size-11 place-items-center rounded-full bg-muted transition-colors hover:bg-accent hover:text-white group-hover:bg-ink group-hover:text-white dark:group-hover:bg-primary dark:group-hover:shadow-neon-blue">
+            <svg appIcon="arrow-right" [size]="18" class="-rotate-45"></svg>
+          </a>
+        </div>
+      </article>
+    }
+  </div>
+</section>
