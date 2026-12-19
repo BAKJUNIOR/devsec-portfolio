@@ -80,7 +80,7 @@
     background-image:
       linear-gradient(to right, rgb(0 123 255 / 0.06) 1px, transparent 1px),
       linear-gradient(to bottom, rgb(0 123 255 / 0.06) 1px, transparent 1px),
-      url('/images/noise.jpg');
+      url('../public/images/noise.jpg');
     background-size: 3rem 3rem, 3rem 3rem, 18.75rem;
   }
   h1, h2, h3, h4, h5, h6 { @apply font-medium text-ink; }
