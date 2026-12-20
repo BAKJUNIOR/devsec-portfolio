@@ -10,6 +10,17 @@ npm start        # http://localhost:4200
 npm run build    # version de production dans dist/
 ```
 
+## Déployer sur GitHub Pages
+
+Le workflow `.github/workflows/deploy.yml` publie le site automatiquement à chaque push sur `main`.
+
+1. Poussez le projet sur GitHub (dépôt `devsec-portfolio`).
+2. Sur GitHub : **Settings > Pages > Build and deployment > Source : GitHub Actions** (une seule fois).
+3. Poussez sur `main` (ou lancez le workflow depuis l'onglet **Actions**).
+4. Le site est en ligne sur `https://bakjunior.github.io/devsec-portfolio/`.
+
+Le chemin du site suit automatiquement le nom du dépôt. Pour tester en local la version Pages : `npm run build:gh`.
+
 ## Mettre à jour le contenu
 
 **Tout le texte est dans `src/app/data.ts`.** Pas besoin de toucher aux composants.
